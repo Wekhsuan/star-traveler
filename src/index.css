@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/* ===== 暗黑科幻风全局样式 ===== */
+@theme {
+  --color-space-900: #0a0a14;
+  --color-space-800: #0f0f23;
+  --color-space-700: #1a1a3e;
+  --color-space-600: #252550;
+  --color-stardust: #7c7cff;
+  --color-nebula: #c084fc;
+  --color-cosmic: #38bdf8;
+  --color-ember: #fb923c;
+  --color-void: #0a0a14;
+  --font-display: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #0a0a14;
+  color: #c9c9e0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* 星空粒子动画背景 */
+.stars-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.stars-bg::before,
+.stars-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 30% 60%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1.5px 1.5px at 50% 10%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 70% 40%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 90% 80%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1.5px 1.5px at 15% 85%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1px 1px at 60% 75%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 85% 15%, rgba(255, 255, 255, 0.35), transparent);
+  background-size: 200px 200px;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+.stars-bg::after {
+  background-size: 300px 300px;
+  animation-delay: 1.5s;
+  animation-duration: 4s;
+  opacity: 0.6;
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* 脉冲光晕 */
+.glow-text {
+  text-shadow: 0 0 20px rgba(124, 124, 255, 0.5), 0 0 40px rgba(124, 124, 255, 0.2);
+}
+
+.glow-border {
+  box-shadow: 0 0 15px rgba(124, 124, 255, 0.3), inset 0 0 15px rgba(124, 124, 255, 0.05);
+}
+
+/* 选项按钮悬浮特效 */
+.option-btn {
+  transition: all 0.3s ease;
+}
+
+.option-btn:hover {
+  box-shadow: 0 0 20px rgba(124, 124, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+/* ═══════════════════════════════════════════
+ * CRT / 扫描线效果
+ * ═══════════════════════════════════════════ */
+
+/* 全局扫描线覆盖层 */
+.scanlines-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+}
+
+/* 故事文本区域的轻微 CRT 光晕 */
+.crt-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.crt-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(124, 124, 255, 0.03) 0%,
+    transparent 70%
+  );
+}
+
+/* ═══════════════════════════════════════════
+ * 故障/闪烁特效
+ * ═══════════════════════════════════════════ */
+
+@keyframes glitch-text {
+  0%, 90%, 100% { transform: none; opacity: 1; }
+  92% { transform: translate(-2px, 1px) skewX(-1deg); opacity: 0.8; }
+  94% { transform: translate(2px, -1px) skewX(1deg); opacity: 0.9; }
+  96% { transform: translate(-1px, 0) skewX(0deg); opacity: 0.85; }
+  98% { transform: none; opacity: 1; }
+}
+
+.glitch-hover:hover {
+  animation: glitch-text 0.3s ease-in-out;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+  53% { opacity: 1; }
+  55% { opacity: 0.9; }
+  57% { opacity: 1; }
+}
+
+.flicker-subtle {
+  animation: flicker 4s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════
+ * 全息投影闪烁
+ * ═══════════════════════════════════════════ */
+
+@keyframes hologram {
+  0%, 100% { opacity: 0.95; }
+  25% { opacity: 0.88; }
+  50% { opacity: 0.96; }
+  75% { opacity: 0.9; }
+}
+
+.hologram-panel {
+  animation: hologram 2.5s ease-in-out infinite;
+}
+
+.hologram-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(56, 189, 248, 0.03) 0%,
+    transparent 30%,
+    transparent 70%,
+    rgba(56, 189, 248, 0.02) 100%
+  );
+}
+
+/* ═══════════════════════════════════════════
+ * 脉冲环
+ * ═══════════════════════════════════════════ */
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.6; }
+  100% { transform: scale(1.1); opacity: 0; }
+}
+
+.pulse-ring {
+  position: absolute;
+  inset: -6px;
+  border: 1px solid rgba(124, 124, 255, 0.3);
+  border-radius: inherit;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* ═══════════════════════════════════════════
+ * 浮动粒子（纯 CSS）
+ * ═══════════════════════════════════════════ */
+
+@keyframes float-up {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+  20% { opacity: 0.7; }
+  80% { opacity: 0.3; }
+  100% { transform: translateY(-120px) translateX(20px) scale(0.3); opacity: 0; }
+}
+
+.float-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: rgba(192, 132, 252, 0.5);
+  animation: float-up 4s ease-out infinite;
+}
+
+/* ═══════════════════════════════════════════
+ * 深邃渐变底部淡出
+ * ═══════════════════════════════════════════ */
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(5, 5, 15, 0.4) 80%,
+    rgba(5, 5, 15, 0.7) 100%
+  );
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #252550;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #353570;
+}
